@@ -12,7 +12,7 @@ const NavBarItems: NavItem[] = [
 export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-6 font-mono text-sm uppercase md:px-12">
-      <a href="#home" className="flex gap-3">
+      <a href="#home" className="flex gap-3 items-center">
         <span className="h-3.5 w-5 bg-fg" />
         Lance Ong
       </a>

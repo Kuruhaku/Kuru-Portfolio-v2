@@ -50,8 +50,14 @@
   --font-display: "Metropolis", system-ui, sans-serif;
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 body {
   background: var(--bg);
@@ -60,4 +66,8 @@ body {
   transition:
     background-color 0.3s,
     color 0.3s;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
 }

@@ -35,12 +35,11 @@ export default function ProjectCarousel({
         if (el && !el.open) el.showModal();
       }}
       aria-label={`${title} gallery`}
-      onClose={onClose} // fires for Esc and for .close()
+      onClose={onClose}
       onKeyDown={handleKey}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       className="m-auto max-h-none w-full max-w-5xl animate-[fade-in_0.2s_ease-out] bg-transparent p-4 font-mono text-xs uppercase text-fg backdrop:bg-bg/95"
     >
-      {/* header */}
       <div className="mb-4 flex items-center justify-between">
         <p className="flex items-center gap-3 text-sm">
           <span className="h-3.5 w-4 bg-fg" />
@@ -62,7 +61,6 @@ export default function ProjectCarousel({
         </div>
       </div>
 
-      {/* slides: native scroll-snap track */}
       <div className="relative aspect-16/10 bg-fg/5">
         <div
           ref={trackRef}
@@ -70,7 +68,7 @@ export default function ProjectCarousel({
             const el = e.currentTarget;
             setIndex(Math.round(el.scrollLeft / el.clientWidth));
           }}
-          className="flex size-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+          className="flex size-full snap-x snap-mandatory overflow-x-auto scroll-smooth scrollbar-none motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
         >
           {images.map((img, i) => (
             <img
@@ -110,7 +108,6 @@ export default function ProjectCarousel({
         )}
       </div>
 
-      {/* thumbnails */}
       {images.length > 1 && (
         <div className="mt-4 flex gap-2 overflow-x-auto">
           {images.map((img, i) => (
@@ -139,7 +136,6 @@ export default function ProjectCarousel({
         </div>
       )}
 
-      {/* footer */}
       <div className="mt-4 flex items-center justify-between">
         <p className="text-fg/60">{stack.join(" // ")}</p>
         {href && (
